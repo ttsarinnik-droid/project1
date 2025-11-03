@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>surprise for this cute girl i love</title>
+  <style>
+    :root{
+      --bg:#0f1226; --ink:#f8f9ff; --wall:#2a2e57; --path:#161937; --goal:#95d5b2;
+      --frame:#6b4f2a; --frame-edge:#4e371e; --accent:#ff7aa8;
+    }
+    html,body{margin:0;height:100%;color:var(--ink);font-family:system-ui,-apple-system,Segoe UI,Inter,Roboto,Arial,sans-serif;}
+    body{background: radial-gradient(1200px 800px at 50% -10%, #1b1f44, var(--bg)); position:relative;}
+    body::before{content:"";position:fixed;inset:0;z-index:-1;opacity:.16;
+      background:
+        radial-gradient(circle at 20px 28px,#ff7aa8 16px,transparent 17px),
+        radial-gradient(circle at 36px 28px,#ff7aa8 16px,transparent 17px),
+        radial-gradient(circle at 28px 36px,#ff7aa8 16px,transparent 17px),
+        radial-gradient(circle at 28px 20px,#ff7aa8 16px,transparent 17px),
+        conic-gradient(from 45deg at 28px 28px,#ff7aa8 90deg,transparent 0 360deg);
+      background-size:112px 112px,112px 112px,112px 112px,112px 112px,112px 112px;
+      background-position:0 0,56px 0,0 56px,56px 56px,0 0;
+    }
+    .page{min-height:100%;display:grid;place-items:center}
+    .wrap{width:min(92vw,760px);text-align:center}
+    h1{font-weight:800;margin:18px 0 8px}
+    h2{font-weight:750;margin:12px 0 8px}
+    p{margin:0 0 14px;opacity:.92}
+    .btn{background:linear-gradient(180deg,#2e335f,#1c2046);color:var(--ink);border:1px solid #3f4580;padding:10px 14px;border-radius:12px;cursor:pointer;box-shadow:0 4px 10px rgba(0,0,0,.25);font-weight:650}
+    .btn:hover{filter:brightness(1.05)}
+    .screen{display:none}.screen.active{display:block}
+
+    .frame-wrap{display:grid;place-items:center;margin:16px 0 10px}
+    .frame{width:min(92vw,640px);aspect-ratio:4 / 3;background:var(--frame);border-radius:14px;
+      box-shadow:0 10px 30px rgba(0,0,0,.35), inset 0 0 0 8px var(--frame-edge), inset 0 0 0 16px var(--frame);
+      padding:18px;display:grid;place-items:center}
+    .canvas-black{width:100%;height:100%;border-radius:6px;background:#000;box-shadow:inset 0 0 40px rgba(255,255,255,.04)}
+    .aside{font-size:12px;opacity:.8;margin-top:6px}
+
+    .poemMarquee{overflow:hidden;white-space:nowrap;border-top:1px solid #2d3161;border-bottom:1px solid #2d3161;margin:12px 0;padding:8px 0}
+    .poemInner{display:inline-block;padding-left:100%;animation:scrollPoem 28s linear infinite}
+    .poemInner span{margin-right:3.5rem;opacity:.92}
+    @keyframes scrollPoem{from{transform:translateX(0)}to{transform:translateX(-100%)}}
+
+    canvas#maze{width:100%;height:auto;border-radius:16px;box-shadow:0 12px 30px rgba(0,0,0,.35);display:block;background:#0e1030}
+    .hud{display:flex;justify-content:space-between;align-items:center;margin:10px 0 14px}
+    .pad{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;width:260px;margin:14px auto 0;user-select:none}
+    .pad button{height:54px;border-radius:14px;border:1px solid #3f4580;background:#1d2147;color:var(--ink);font-size:18px;font-weight:700}
+    .pad .empty{background:transparent;border:none}
+
+    #fx{position:fixed;inset:0;pointer-events:none}
+    .overlay{position:fixed;inset:0;display:none;place-items:center;background:rgba(15,18,38,.6);backdrop-filter:blur(6px)}
+    .card{background:#10132c;border:1px solid #3f4580;border-radius:20px;padding:18px;width:min(92vw,720px);box-shadow:0 20px 50px rgba(0,0,0,.45);animation:pop .5s ease-out;text-align:center}
+    .card h2{margin:12px 0 8px;font-size:clamp(18px,3.2vw,28px)} .card p{margin:8px 0;opacity:.95}
+    @keyframes pop{from{transform:scale(.95);opacity:0}to{transform:scale(1);opacity:1}}
+  </style>
+</head>
+<body>
+  <canvas id="fx"></canvas>
+  <div class="page">
+    <div class="wrap">
+      <section class="screen active" id="intro">
+        <h1>hey there baby! <span aria-hidden="true">❤</span></h1>
+        <p>I have a riddle... life is like a maze!</p>
+        <button class="btn" id="startBtn">find out why</button>
+      </section>
+
+      <section class="screen" id="art">
+        <h2>before we play, you have GOT to see this beautiful work of art!</h2>
+        <div class="frame-wrap">
+          <div class="frame"><div class="canvas-black" aria-label="Mysterious canvas"></div></div>
+        </div>
+        <p>I love you baby</p>
+        <p class="aside">I know. 20 seconds isn't enough time to take in the beauty, but we've got a limited budget here.</p>
+        <div class="poemMarquee" aria-label="Poem scroller">
+          <div class="poemInner">
+            <span>She walks in beauty, like the night Of cloudless climes and starry skies; And all that’s best of dark and bright Meet in her aspect and her eyes; Thus mellowed to that tender light Which heaven to gaudy day denies.</span>
+            <span>One shade the more, one ray the less, Had half impaired the nameless grace Which waves in every raven tress, Or softly lightens o’er her face; Where thoughts serenely sweet express, How pure, how dear their dwelling-place.</span>
+            <span>And on that cheek, and o’er that brow, So soft, so calm, yet eloquent, The smiles that win, the tints that glow, But tell of days in goodness spent, A mind at peace with all below, A heart whose love is innocent!</span>
+          </div>
+        </div>
+        <p id="countdown" style="margin-top:6px;font-size:13px;opacity:.7"></p>
+      </section>
+
+      <section class="screen" id="game">
+        <h2>Use your arrow keys to guide the corgi to the green tile to find a surprise!</h2>
+        <div class="hud">
+          <div>Moves: <strong id="moves">0</strong></div>
+          <button class="btn" id="resetBtn">Reset</button>
+        </div>
+        <canvas id="maze"></canvas>
+        <div class="pad" aria-hidden="false">
+          <button class="empty" disabled></button>
+          <button id="up">▲</button>
+          <button class="empty" disabled></button>
+          <button id="left">◀</button>
+          <button id="down">▼</button>
+          <button id="right">▶</button>
+        </div>
+      </section>
+
+      <div class="overlay" id="overlay" role="dialog" aria-modal="true">
+        <div class="card">
+          <h2>I love you!</h2>
+          <p>Life is like a maze... in that its hard and confusing, but its much better when you have a pumpkin spiced coffee and some lourveee!</p>
+          <p>Here's a GrubHub code for you to treat yourself to a nice drink after studying: <strong id="giftCode">PDZ7X397MNVB5MJD7</strong></p>
+          <div style="margin-top:14px;display:flex;gap:8px;justify-content:center;flex-wrap:wrap;">
+            <button class="btn" id="again">Play again</button>
+            <button class="btn" id="copyCode">Copy code</button>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <script>
+    const $ = (s)=>document.querySelector(s);
+    const intro=$('#intro'), art=$('#art'), game=$('#game');
+    const startBtn=$('#startBtn'), countdownEl=$('#countdown');
+
+    function show(el){ [intro,art,game].forEach(s=>s&&s.classList.remove('active')); el&&el.classList.add('active'); }
+
+    function startFlow(){
+      show(art);
+      let remaining = 20;
+      if(countdownEl) countdownEl.textContent = 'Starting in ' + remaining + ' seconds';
+      const t = setInterval(()=>{
+        remaining--; if(countdownEl) countdownEl.textContent = remaining>0?('Starting in '+remaining+' seconds'):'Starting...';
+        if(remaining<=0){ clearInterval(t); show(game); initAndDraw(); }
+      },1000);
+    }
+
+    startBtn?.addEventListener('click', startFlow);
+    document.addEventListener('keydown',e=>{ if(intro.classList.contains('active') && (e.key==='Enter'||e.code==='Space')) startFlow(); });
+
+    const COLS=35, ROWS=35;
+    const CELL=18;
+    const sx=1, sy=1; const gx=COLS-2, gy=ROWS-2;
+
+    const canvas=$('#maze'); const ctx=canvas.getContext('2d');
+    const movesEl=$('#moves'); const overlay=$('#overlay'); const resetBtn=$('#resetBtn');
+    canvas.width=COLS*CELL; canvas.height=ROWS*CELL;
+
+    const corgiSrc='f27241ee-e547-4ae9-9178-0667dd3f8120.png';
+    const playerImg=new Image(); playerImg.src=corgiSrc; let playerReady=false; playerImg.onload=()=>{playerReady=true; if(game.classList.contains('active')) draw();};
+
+    let MAZE; let px=sx, py=sy, moves=0, won=false;
+
+    function initMaze(){
+      MAZE=Array.from({length:ROWS},()=>Array(COLS).fill(1));
+      function carve(cx,cy){
+        MAZE[cy][cx]=0;
+        const dirs=[[2,0],[-2,0],[0,2],[0,-2]].sort(()=>Math.random()-0.5);
+        for(const [dx,dy] of dirs){
+          const nx=cx+dx, ny=cy+dy;
+          if(ny>0 && ny<ROWS-1 && nx>0 && nx<COLS-1 && MAZE[ny][nx]===1){
+            MAZE[cy+dy/2][cx+dx/2]=0;
+            carve(nx,ny);
+          }
+        }
+      }
+      carve(1,1);
+      MAZE[sy][sx]=0; MAZE[gy][gx]=0; MAZE[gy-1][gx]=0; MAZE[gy][gx-1]=0;
+    }
+
+    function initAndDraw(){ initMaze(); px=sx; py=sy; moves=0; won=false; movesEl.textContent='0'; draw(); }
+
+    function drawCell(x,y,color){ ctx.fillStyle=color; ctx.fillRect(x*CELL,y*CELL,CELL,CELL); }
+
+    function draw(){
+      ctx.fillStyle=getComputedStyle(document.documentElement).getPropertyValue('--path');
+      ctx.fillRect(0,0,COLS*CELL,ROWS*CELL);
+      for(let y=0;y<ROWS;y++){
+        for(let x=0;x<COLS;x++) if(MAZE[y][x]===1) drawCell(x,y,getComputedStyle(document.documentElement).getPropertyValue('--wall'));
+      }
+      drawCell(gx,gy,getComputedStyle(document.documentElement).getPropertyValue('--goal'));
+      if(playerReady){ const pad=2; ctx.drawImage(playerImg, px*CELL+pad, py*CELL+pad, CELL-2*pad, CELL-2*pad); }
+      else drawCell(px,py,'#ffd166');
+      ctx.strokeStyle='rgba(255,255,255,.05)'; ctx.lineWidth=1;
+      for(let i=0;i<=COLS;i++){ ctx.beginPath(); ctx.moveTo(i*CELL,0); ctx.lineTo(i*CELL,ROWS*CELL); ctx.stroke(); }
+      for(let j=0;j<=ROWS;j++){ ctx.beginPath(); ctx.moveTo(0,j*CELL); ctx.lineTo(COLS*CELL,j*CELL); ctx.stroke(); }
+    }
+
+    function canMove(nx,ny){ return nx>=0&&ny>=0&&nx<COLS&&ny<ROWS&&MAZE[ny][nx]===0; }
+    function tryMove(dx,dy){ if(won||!game.classList.contains('active')) return; const nx=px+dx, ny=py+dy; if(canMove(nx,ny)){ px=nx; py=ny; moves++; movesEl.textContent=String(moves); draw(); if(px===gx&&py===gy) win(); } }
+
+    function win(){ won=true; launchCelebration(); setTimeout(()=>{ overlay.style.display='grid'; },1200); }
+    function reset(){ px=sx; py=sy; moves=0; won=false; movesEl.textContent='0'; overlay.style.display='none'; initAndDraw(); }
+
+    const keyMap={'ArrowUp':[0,-1],'KeyW':[0,-1],'ArrowDown':[0,1],'KeyS':[0,1],'ArrowLeft':[-1,0],'KeyA':[-1,0],'ArrowRight':[1,0],'KeyD':[1,0]};
+    window.addEventListener('keydown',e=>{ const k=e.code; if(keyMap[k]){ e.preventDefault(); const [dx,dy]=keyMap[k]; tryMove(dx,dy);} if(k==='Escape') reset();});
+    $('#up')?.addEventListener('click',()=>tryMove(0,-1)); $('#down')?.addEventListener('click',()=>tryMove(0,1)); $('#left')?.addEventListener('click',()=>tryMove(-1,0)); $('#right')?.addEventListener('click',()=>tryMove(1,0));
+    $('#again')?.addEventListener('click',()=>{ overlay.style.display='none'; reset(); });
+    $('#copyCode')?.addEventListener('click',()=>{ const txt=$('#giftCode').textContent.trim(); navigator.clipboard.writeText(txt).then(()=>{ const b=$('#copyCode'); const o=b.textContent; b.textContent='Copied'; setTimeout(()=>b.textContent=o,1200); }); });
+    resetBtn?.addEventListener('click',reset);
+
+    const fxCanvas=$('#fx'); const fx=fxCanvas.getContext('2d');
+    function sizeFx(){ fxCanvas.width=innerWidth; fxCanvas.height=innerHeight; }
+    sizeFx(); addEventListener('resize',sizeFx);
+
+    let particles=[]; let animId=null;
+    function launchCelebration(){
+      particles=[];
+      for(let i=0;i<150;i++){
+        particles.push({t:'c',x:Math.random()*innerWidth,y:-20*Math.random(),vx:(Math.random()-.5)*2,vy:Math.random()*2+3,rot:Math.random()*Math.PI,vr:(Math.random()-.5)*0.2, s:4+Math.random()*6, col:`hsl(${Math.random()*360},90%,60%)`});
+      }
+      for(let i=0;i<40;i++){
+        particles.push({t:'h',x:innerWidth*Math.random(),y:innerHeight+20+Math.random()*80,vx:(Math.random()-.5),vy:- (2+Math.random()*2), s:14+Math.random()*20, col:'#ff7aa8'});
+      }
+      cancelAnimationFrame(animId);
+      animateFx();
+      setTimeout(()=>{
+        particles=[]; cancelAnimationFrame(animId); fx.clearRect(0,0,fxCanvas.width,fxCanvas.height);
+      }, 2800);
+    }
+
+    function heartPath(ctx,size){
+      ctx.beginPath(); const s=size/16; ctx.moveTo(8*s,14*s); ctx.bezierCurveTo(-6*s,8*s,0*s,0*s,8*s,5*s); ctx.bezierCurveTo(16*s,0*s,22*s,8*s,8*s,14*s); ctx.closePath();
+    }
+
+    function animateFx(){
+      fx.clearRect(0,0,fxCanvas.width,fxCanvas.height);
+      particles.forEach(p=>{
+        p.x+=p.vx; p.y+=p.vy;
+        if(p.t==='c'){
+          p.rot+=p.vr; fx.save(); fx.translate(p.x,p.y); fx.rotate(p.rot); fx.fillStyle=p.col; fx.fillRect(-p.s/2,-p.s/2,p.s,p.s*0.6); fx.restore();
+        } else {
+          fx.save(); fx.translate(p.x,p.y); fx.fillStyle=p.col; heartPath(fx,p.s); fx.fill(); fx.restore();
+        }
+      });
+      animId=requestAnimationFrame(animateFx);
+    }
+
+    // Autofocus start for quick Enter press
+    startBtn?.focus();
+  </script>
+</body>
+</html>
